@@ -130,7 +130,8 @@ async def _async_main(email: str,
             raise click.Abort
         await oauth_file.write_text(
             json.dumps(auth_data_db, allow_nan=False, sort_keys=True, indent=2))
-    elif ((expiration_time and (datetime.fromisoformat(expiration_time) <= datetime.now(UTC)))
+    elif ((expiration_time
+           and datetime.fromisoformat(expiration_time).astimezone(UTC) <= datetime.now(UTC))
           or force_refresh):
         log.debug('Refreshing token.')
         ref_token = auth_data_db[email]['refresh_token']
